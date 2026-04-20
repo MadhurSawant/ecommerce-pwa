@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Manifest -->
+ <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0d6efd">
+<link rel="icon" href="https://cdn-icons-png.flaticon.com/512/263/263142.png">
+  <title>Ecommerce PWA</title>
+
+  <!-- CSS -->
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      border: 1px solid #ccc;
+      margin: 10px;
+      padding: 10px;
+      width: 150px;
+      border-radius: 10px;
+    }
+
+    button {
+      background: blue;
+      color: white;
+      border: none;
+      padding: 5px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>🛍️ Ecommerce Store</h2>
+
+<div class="grid" id="products"></div>
+<h3>🛒 Cart: <span id="cart">0</span></h3>
+
+<script>
+  // EXP 9 → UI
+  const products = [
+    { name: "Shoes", price: 2000 },
+    { name: "Watch", price: 1500 },
+    { name: "Bag", price: 1000 }
+  ];
+
+  let cart = 0;
+
+  const container = document.getElementById("products");
+
+  products.forEach(p => {
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `
+      <h3>${p.name}</h3>
+      <p>₹${p.price}</p>
+      <button onclick="addToCart()">Add</button>
+    `;
+    container.appendChild(div);
+  });
+
+  function addToCart() {
+    cart++;
+    document.getElementById("cart").innerText = cart;
+  }
+
+  // EXP 10 → Manifest (fixed)
+  const manifest = {
+    name: "Ecommerce Store",
+    short_name: "Shop",
+    start_url: "/",   // FIXED
+    display: "standalone",
+    background_color: "#ffffff",
+    theme_color: "#0d6efd",
+
+    icons: [
+      {
+        src: "https://cdn-icons-png.flaticon.com/512/263/263142.png",
+        sizes: "512x512",
+        type: "image/png"
+      }
+    ]
+  };
+
+
+
+  // EXP 11 → Service Worker (fixed simple version)
+ if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./service-worker.js")
+    .then(() => console.log("SW Registered"))
+    .catch(err => console.log("SW Error:", err));
+}
+   
+  
+</script>
+
+</body>
+</html>
